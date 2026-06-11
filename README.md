@@ -1,45 +1,17 @@
-# RetailPro – React Frontend
+# RetailPro
 
-A modern retail billing & inventory management system frontend built with **React 19**, **Vite**, **Tailwind CSS**, and **React Router DOM**.
+A modern retail billing & inventory management system frontend built with React 19, Vite, Tailwind CSS, React Router DOM, Java 21, Spring Boot 3, Hibernate/JPA, Spring Security, JWT, RBAC and MySQL.
 
-## Project Structure
+## Screenshots
 
-```
-retailpro/
-├── public/
-├── src/
-│   ├── components/
-│   │   ├── layout/
-│   │   │   ├── DashboardLayout.jsx   # Sidebar + Topbar wrapper
-│   │   │   ├── Sidebar.jsx           # Navigation sidebar
-│   │   │   ├── Topbar.jsx            # Top navigation bar
-│   │   │   └── PublicNavbar.jsx      # Navbar for public pages
-│   │   └── ui/
-│   │       └── index.jsx             # Reusable UI components
-│   ├── context/
-│   │   └── AuthContext.jsx           # Auth state + login/register/logout
-│   ├── pages/
-│   │   ├── HomePage.jsx
-│   │   ├── LoginPage.jsx
-│   │   ├── RegisterPage.jsx
-│   │   ├── AboutPage.jsx
-│   │   ├── ContactPage.jsx
-│   │   ├── DashboardPage.jsx
-│   │   ├── CategoriesPage.jsx
-│   │   ├── ProductsPage.jsx
-│   │   ├── BillingPage.jsx
-│   │   └── InvoicesPage.jsx
-│   ├── services/
-│   │   └── api.js                    # Axios instance with JWT interceptor
-│   ├── App.jsx                       # Router + protected routes
-│   ├── main.jsx
-│   └── index.css
-├── index.html
-├── package.json
-├── tailwind.config.js
-├── postcss.config.js
-└── vite.config.js
-```
+<img width="1920" height="1030" alt="image" src="https://github.com/user-attachments/assets/cd283ef7-c19a-4032-9792-573f1d4289b6" />
+<img width="1920" height="1030" alt="image" src="https://github.com/user-attachments/assets/e9704f3e-deed-4a9e-afee-4292068d3a29" />
+<img width="1920" height="1030" alt="image" src="https://github.com/user-attachments/assets/2750d9ee-5a14-4144-897a-971c6af84261" />
+<img width="1920" height="1030" alt="image" src="https://github.com/user-attachments/assets/a884645b-86af-4723-a728-c969f364632d" />
+<img width="1920" height="1030" alt="image" src="https://github.com/user-attachments/assets/133cda3b-82de-40a6-9eda-a1a8e7870e69" />
+<img width="1920" height="1030" alt="image" src="https://github.com/user-attachments/assets/ead4f7da-cdd4-4950-a438-61894abd8593" />
+<img width="1920" height="1030" alt="image" src="https://github.com/user-attachments/assets/07e07fde-0c24-4f86-9768-00d1f845640b" />
+
 
 ## Setup & Run
 
@@ -47,11 +19,16 @@ retailpro/
 
 - Java 21
 - Spring Boot backend running at `http://localhost:8080`
+- npm
 
 ### Install & Start
 
+Run as Spring Boot App
+
+Open [http://localhost:5173](http://localhost:8080)
+
 ```bash
-cd retailpro
+cd retailpro/frontend
 npm install
 npm run dev
 ```
@@ -65,6 +42,67 @@ npm run build
 npm run preview
 ```
 
+## Project Structure
+
+```
+retailpro
+├─backend/
+  ├── test/
+  ├── main/
+  │   ├── java/
+  │   │   ├── com/
+  │   │   │   │── retailpro
+  │   │   │   │   ├── controller
+  │   │   │   │   ├── dto
+  │   │   │   │   ├── entity
+  │   │   │   │   ├── enums
+  │   │   │   │   ├── exception
+  │   │   │   │   ├── repository
+  │   │   │   │   ├── security
+  │   │   │   │   ├── service
+  │   │   │   │   ├── util
+  │   │   │   │   ├── RetailproBackendApplication.java
+  │   ├── resources/
+  │   │   └── application.properties
+  ├── pom.xml
+  ├── mvnw.cmd
+  ├── HELP.md
+├─frontend/
+  ├── public/
+  ├── src/
+  │   ├── components/
+  │   │   ├── layout/
+  │   │   │   ├── DashboardLayout.jsx   # Sidebar + Topbar wrapper
+  │   │   │   ├── Sidebar.jsx           # Navigation sidebar
+  │   │   │   ├── Topbar.jsx            # Top navigation bar
+  │   │   │   └── PublicNavbar.jsx      # Navbar for public pages
+  │   │   └── ui/
+  │   │       └── index.jsx             # Reusable UI components
+  │   ├── context/
+  │   │   └── AuthContext.jsx           # Auth state + login/register/logout
+  │   ├── pages/
+  │   │   ├── HomePage.jsx
+  │   │   ├── LoginPage.jsx
+  │   │   ├── RegisterPage.jsx
+  │   │   ├── AboutPage.jsx
+  │   │   ├── ContactPage.jsx
+  │   │   ├── DashboardPage.jsx
+  │   │   ├── CategoriesPage.jsx
+  │   │   ├── ProductsPage.jsx
+  │   │   ├── BillingPage.jsx
+  │   │   └── InvoicesPage.jsx
+  │   ├── services/
+  │   │   └── api.js                    # Axios instance with JWT interceptor
+  │   ├── App.jsx                       # Router + protected routes
+  │   ├── main.jsx
+  │   └── index.css
+  ├── index.html
+  ├── package.json
+  ├── tailwind.config.js
+  ├── postcss.config.js
+  └── vite.config.js
+```
+
 ## Authentication
 
 - JWT token stored in `localStorage`
@@ -74,18 +112,19 @@ npm run preview
 
 ## 📄 Pages
 
-| Route         | Page            | Auth Required               |
-| ------------- | --------------- | --------------------------- |
-| `/`           | Home            | No                          |
-| `/about`      | About           | No                          |
-| `/contact`    | Contact         | No                          |
-| `/login`      | Login           | No (redirects if logged in) |
-| `/register`   | Register        | No (redirects if logged in) |
-| `/dashboard`  | Dashboard       | Yes                         |
-| `/categories` | Categories      | Yes                         |
-| `/products`   | Products        | Yes                         |
-| `/billing`    | Billing (POS)   | Yes                         |
-| `/invoices`   | Invoice History | Yes                         |
+| Route         | Page            | Auth Required               | Authrization Required       |
+| ------------- | --------------- | --------------------------- | --------------------------- |
+| `/`           | Home            | No                          | No
+| `/about`      | About           | No                          | No
+| `/contact`    | Contact         | No                          | No
+| `/login`      | Login           | No (redirects if logged in) | No
+| `/register`   | Register        | No (redirects if logged in) | No
+| `/dashboard`  | Dashboard       | Yes                         | ADMIN
+| `/categories` | Categories      | Yes                         | ADMIN & STAFF (Limited)
+| `/products`   | Products        | Yes                         | ADMIN & STAFF (Limited)
+| `/billing`    | Billing (POS)   | Yes                         | ADMIN & STAFF
+| `/invoices`   | Invoice History | Yes                         | ADMIN & STAFF
+| `/users`      | Invoice History | Yes                         | ADMIN
 
 ## Design System
 
